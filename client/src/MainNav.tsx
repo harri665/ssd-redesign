@@ -23,6 +23,8 @@ function Submenu({ menu, open, onToggle, onClose }: SubmenuProps) {
     }
   }
 
+  // Close when focus leaves this submenu, except when moving to another top-level toggle
+  // (avoids collapsing a stacked mobile submenu before the other button's click fires).
   const onBlur = (event: FocusEvent<HTMLLIElement>) => {
     const next = event.relatedTarget as HTMLElement | null
     if (!open || event.currentTarget.contains(next)) return
@@ -70,6 +72,7 @@ export default function MainNav({ open, onClose }: MainNavProps) {
   const navRef = useRef<HTMLElement>(null)
   const { pathname } = useLocation()
 
+  // Close any open submenu on route change during render
   const [lastPath, setLastPath] = useState(pathname)
   if (lastPath !== pathname) {
     setLastPath(pathname)
@@ -92,6 +95,7 @@ export default function MainNav({ open, onClose }: MainNavProps) {
       ref={navRef}
       data-open={open}
       onKeyDown={(event) => {
+        // Escape closes an open submenu first; only close the mobile menu once no submenu is open
         if (event.key === 'Escape' && open && openId === null) onClose()
       }}
     >

@@ -1,3 +1,5 @@
+/* --- Base reset & design tokens --- */
+
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-padding-top: 1rem; }
 body { margin: 0; }
@@ -45,10 +47,13 @@ body { margin: 0; }
 .ssd h1 { font-size: 2.4rem; margin: 0 0 0.5rem; }
 .ssd h2 { font-size: 1.9rem; margin: 0 0 1rem; }
 .ssd h3 { font-size: 1.3rem; margin: 0 0 0.5rem; font-weight: 700; }
-.ssd h1:focus { outline: none; }
+.ssd h1:focus { outline: none; } /* Suppressed because usePage focuses h1 programmatically on route change */
 
 .ssd .wrap { max-width: 1272px; margin: 0 auto; padding: 0 16px; }
 
+/* --- Accessibility utilities, focus rings & skip link --- */
+
+/* Hides text visually while keeping it available to screen readers */
 .ssd .visually-hidden {
   position: absolute !important;
   width: 1px; height: 1px;
@@ -59,6 +64,7 @@ body { margin: 0; }
   border: 0;
 }
 
+/* Switch focus ring color per surface to preserve contrast on dark sections and the green top bar */
 .ssd :focus-visible {
   outline: 3px solid var(--green-dark);
   outline-offset: 3px;
@@ -83,7 +89,9 @@ body { margin: 0; }
   font-weight: 700;
 }
 .ssd .skip-link:focus { top: 1rem; }
-.ssd main:focus { outline: none; }
+.ssd main:focus { outline: none; } /* Programmatic focus target for the skip link */
+
+/* --- Notice banner --- */
 
 .ssd .notice {
   background: #fff7d6;
@@ -94,9 +102,12 @@ body { margin: 0; }
 .ssd .notice p { margin: 0; }
 .ssd .site-header .notice a { color: #3d3200; }
 
+/* --- Site header & top bar --- */
+
 .ssd .site-header { background: var(--ssd-header); color: var(--ssd-light); position: relative; z-index: 20; }
 .ssd .site-header a { color: var(--ssd-light); }
 
+/* Diagonal split matching the SSD header stripe */
 .ssd .top-bar {
   background: linear-gradient(105deg, var(--ssd-header) 0 52%, var(--ssd-green) 52% 100%);
 }
@@ -197,6 +208,8 @@ body { margin: 0; }
   background: rgba(29, 27, 37, 0.15);
 }
 
+/* --- Main navigation & dropdown submenus --- */
+
 .ssd .menu-toggle { display: none; }
 .ssd .main-nav > ul {
   list-style: none;
@@ -258,6 +271,8 @@ body { margin: 0; }
 .ssd .submenu .group-label { display: block; padding: 0.5rem 0.6rem 0.1rem; font-weight: 700; color: var(--ssd-muted); }
 .ssd .submenu .group ul { list-style: none; margin: 0; padding: 0 0 0 1rem; }
 
+/* --- Header search panel --- */
+
 .ssd .search-panel { background: var(--ssd-ink); border-top: 1px solid #55554f; padding: 1rem 0; }
 .ssd .search-panel .wrap { max-width: 720px; }
 .ssd .search-panel label { display: block; font-weight: 700; margin-bottom: 0.4rem; }
@@ -273,6 +288,7 @@ body { margin: 0; }
   border-radius: 999px;
 }
 
+/* Collapse header nav into a stacked mobile drawer and swap top bar to solid green */
 @media (max-width: 1100px) {
   .ssd .top-bar { background: var(--ssd-green); }
   .ssd .site-header .social a { background: var(--ssd-ink); color: var(--ssd-green); }
@@ -290,6 +306,8 @@ body { margin: 0; }
   .ssd .site-header .join-button { padding-left: 14px; }
   .ssd .join-arrow { display: none; }
 }
+
+/* --- Shared buttons --- */
 
 .ssd .pill-button {
   display: inline-flex;
@@ -333,6 +351,8 @@ body { margin: 0; }
 }
 .ssd .button:hover { background: var(--ssd-green-hover); }
 
+/* --- Hero banner --- */
+
 .ssd .hero {
   position: relative;
   min-height: 680px;
@@ -348,6 +368,7 @@ body { margin: 0; }
   object-fit: cover;
   max-width: none;
 }
+/* Left-to-right dark scrim so hero copy stays legible over background photos */
 .ssd .hero::after {
   content: '';
   position: absolute;
@@ -401,7 +422,10 @@ body { margin: 0; }
 }
 .ssd .hero-dots button[aria-pressed="true"]::before { background: var(--ssd-light); }
 
+/* --- Shops section --- */
+
 .ssd .shops { background: var(--ssd-ink); color: var(--ssd-light); padding-bottom: 80px; }
+/* Negative top margin pulls the cards up over the bottom edge of the hero */
 .ssd .shop-cards {
   list-style: none;
   margin: -90px 0 0;
@@ -453,6 +477,8 @@ body { margin: 0; }
 }
 .ssd .shop-more:hover { color: var(--ssd-green) !important; }
 
+/* --- News / blog post grid --- */
+
 .ssd .news {
   color: var(--ssd-light);
   background: var(--ssd-ink) url('/ssd-img/news-bg.jpg') center / cover no-repeat;
@@ -490,7 +516,9 @@ body { margin: 0; }
   overflow: hidden;
 }
 .ssd .post-img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+/* Flex order lets DOM order stay semantic while stacking pill, meta, heading, and excerpt visually */
 .ssd .post-body { display: flex; flex-direction: column; padding: 36px; }
+/* Float the category pill over the photo when a post has an image */
 .ssd .post-card img + .post-body .category-pill { position: absolute; top: 20px; left: 36px; }
 .ssd .post-card a { color: var(--ssd-light); text-decoration: none; }
 .ssd .post-card a:hover { text-decoration: underline; }
@@ -530,6 +558,8 @@ body { margin: 0; }
   font-weight: 700;
 }
 
+/* --- Site footer --- */
+
 .ssd .site-footer {
   background: var(--ssd-footer);
   color: var(--ssd-muted);
@@ -553,6 +583,8 @@ body { margin: 0; }
 }
 .ssd .site-footer .join-today a:hover { text-decoration: underline; text-decoration-color: #ea6c13; }
 .ssd .copyright { margin: 0; }
+
+/* --- Subpages, breadcrumbs & calendar --- */
 
 .ssd .section { padding: 2.5rem 0; }
 .ssd .section.alt { background: #f4f5f6; }
@@ -581,6 +613,8 @@ body { margin: 0; }
 .ssd .page-head { background: #f4f5f6; border-bottom: 1px solid var(--line); padding: 2rem 0 1.5rem; }
 .ssd .page-head p { max-width: 46rem; font-size: 1.1rem; margin: 0; }
 
+/* --- Dues table, table of contents, FAQ & contact --- */
+
 .ssd .dues { border-collapse: collapse; width: 100%; max-width: 40rem; }
 .ssd .dues th, .ssd .dues td { text-align: left; padding: 0.75rem; border-bottom: 1px solid var(--line); }
 .ssd .dues th { font-weight: bold; }
@@ -600,7 +634,7 @@ body { margin: 0; }
 .ssd .toc li { margin: 0.25rem 0; }
 
 .ssd .faq { max-width: 1100px; }
-.ssd .faq h2:focus { outline: none; }
+.ssd .faq h2:focus { outline: none; } /* Suppressed when focused via in-page hash links */
 .ssd .faq-item { max-width: 46rem; margin-bottom: 2rem; }
 .ssd .faq-item:last-child { margin-bottom: 0; }
 .ssd .faq-item p:first-of-type { margin-top: 0; }
@@ -625,6 +659,8 @@ body { margin: 0; }
 .ssd .contact-cards address { font-style: normal; margin: 0.5rem 0; }
 .ssd .link-list { max-width: 46rem; padding-left: 1.5rem; margin: 0; }
 .ssd .link-list li { margin-bottom: 0.5rem; }
+
+/* --- Forms, validation & error summary --- */
 
 .ssd .form { max-width: 40rem; }
 .ssd .field { margin-bottom: 1.25rem; }
@@ -676,6 +712,8 @@ body { margin: 0; }
 .ssd .success h2 { font-size: 1.25rem; }
 .ssd .success p { margin: 0; }
 
+/* --- Responsive breakpoints --- */
+
 @media (max-width: 1100px) {
   .ssd .shop-cards { grid-template-columns: repeat(2, 1fr); }
   .ssd .post-grid { grid-template-columns: repeat(2, 1fr); }
@@ -698,6 +736,7 @@ body { margin: 0; }
   .ssd .contact-cards { grid-template-columns: 1fr; }
 }
 
+/* Respect OS reduced-motion preference */
 @media (prefers-reduced-motion: reduce) {
   .ssd * { transition: none !important; }
 }

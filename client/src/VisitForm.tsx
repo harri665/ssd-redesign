@@ -19,6 +19,8 @@ const MEMBERSHIPS: [string, string][] = [
 type FieldKey = 'name' | 'email' | 'phone' | 'membership'
 type Errors = Partial<Record<FieldKey, string>>
 
+// Rely on the browser's built-in constraint validation (required, type="email", pattern)
+// while noValidate on <form> suppresses default tooltips so we can render an accessible summary.
 function findErrors(form: HTMLFormElement): Errors {
   const errors: Errors = {}
   const field = (id: string) => form.querySelector<HTMLInputElement>(`#${id}`)!
@@ -42,6 +44,8 @@ export default function VisitForm() {
   const [sent, setSent] = useState(false)
   const [tries, setTries] = useState(0)
 
+  // Incrementing `tries` on every submit guarantees focus moves back to the summary/confirmation
+  // banner even when the user resubmits with the exact same validation errors.
   useEffect(() => {
     if (tries) messageRef.current?.focus()
   }, [tries])

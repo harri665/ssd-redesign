@@ -20,6 +20,7 @@ const PATHS = {
 
 export type IconName = keyof typeof PATHS | 'facebook' | 'linkedin' | 'venmo' | 'instagram'
 
+// Simple typographic marks for social links instead of full brand SVGs; Instagram reuses the camera path
 const LETTERS: Partial<Record<IconName, string>> = { facebook: 'f', linkedin: 'in', venmo: 'V' }
 
 interface IconProps {
@@ -28,6 +29,7 @@ interface IconProps {
   className?: string
 }
 
+// Decorative 24x24 inline icons; callers provide accessible labels via visible or visually-hidden text
 export default function Icon({ name, size = 20, className }: IconProps) {
   const letter = LETTERS[name]
   if (letter) {

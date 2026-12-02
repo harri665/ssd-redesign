@@ -8,6 +8,8 @@ import Faq from './pages/Faq.tsx'
 import Contact from './pages/Contact.tsx'
 import NotFound from './pages/NotFound.tsx'
 
+// Scrolls to the top on normal route changes, or scrolls to and focuses the target element
+// for hash links (paired with usePage, which skips focusing <h1> when a hash is present).
 function HashScroll() {
   const { pathname, hash } = useLocation()
   useEffect(() => {

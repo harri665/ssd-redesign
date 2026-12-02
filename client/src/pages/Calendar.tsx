@@ -2,6 +2,9 @@ import { Link } from 'react-router-dom'
 import { usePage } from '../usePage.ts'
 import { CALENDAR, HOME, MEETUP, SSD } from '../links.ts'
 
+// Recurring events are listed in plain HTML above the Google Calendar iframe so
+// keyboard and screen-reader users (and anyone whose embed fails to load) can
+// still read the core schedule without navigating inside the third-party frame.
 const EVENTS = [
   {
     when: ['Every Thursday', '5 to 6 pm'],

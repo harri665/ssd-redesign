@@ -1,3 +1,4 @@
+// Minimal Express API backend paired with the client via Docker / nginx /api proxy
 import express, { type Request, type Response } from 'express'
 import cors from 'cors'
 

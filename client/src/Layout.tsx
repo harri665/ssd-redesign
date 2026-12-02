@@ -11,6 +11,7 @@ export default function Layout() {
   const searchRef = useRef<HTMLInputElement>(null)
   const { pathname } = useLocation()
 
+  // Close mobile menu and search panel on navigation during render rather than in an effect
   const [lastPath, setLastPath] = useState(pathname)
   if (lastPath !== pathname) {
     setLastPath(pathname)
@@ -107,6 +108,7 @@ export default function Layout() {
 
           <div className="search-panel" id="site-search" hidden={!searchOpen}>
             <div className="wrap">
+              {/* Submits WordPress ?s= search directly to the official SSD site */}
               <form role="search" action={SEARCH} method="get" aria-label="Search the SSD website">
                 <label htmlFor="search-input">Search the SSD website</label>
                 <div className="search-row">

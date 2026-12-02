@@ -242,6 +242,7 @@ export default function Faq() {
       {TOPICS.map((topic, i) => (
         <section className={i % 2 === 0 ? 'section alt' : 'section'} aria-labelledby={topic.id} key={topic.id}>
           <div className="wrap faq">
+            {/* tabIndex={-1} allows "On this page" anchor links to move keyboard focus directly to each heading */}
             <h2 id={topic.id} tabIndex={-1}>{topic.title}</h2>
             {topic.questions.map((question) => (
               <div className="faq-item" key={question.id}>

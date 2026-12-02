@@ -141,6 +141,7 @@ export default function Home() {
     'Solid State Depot | A Boulder, Colorado Makerspace',
     'Solid State Depot is a nonprofit community makerspace in Boulder, Colorado with wood, metal, welding, electronics, textiles and 3D printing shops. Tour it at the Thursday open house.',
   )
+  // Hero slides advance only on user interaction (no auto-rotation) to avoid unexpected motion.
   const [slide, setSlide] = useState(0)
 
   return (

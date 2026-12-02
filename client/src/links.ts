@@ -1,3 +1,4 @@
+// External links to the official SSD WordPress site (pages not rebuilt here) and third-party services
 export const SSD = 'https://www.ssdmakerspace.org/'
 export const MEETUP = 'https://www.meetup.com/solidstatedepot/events/'
 export const MAP = 'https://maps.app.goo.gl/ZcbkXudc1zdUzNop7'
@@ -11,12 +12,14 @@ export const MAINTENANCE = SSD + '?page_id=1371'
 export const SHOPBOT = SSD + '?page_id=1806'
 export const MEMBER_PORTAL = 'https://solidstatedepot.wildapricot.org'
 
+// Internal routes rebuilt in this redesign
 export const HOME = '/'
 export const CALENDAR = '/calendar'
 export const JOIN = '/join'
 export const FAQ = '/faq'
 export const CONTACT = '/contact'
 
+// Menu items use `to` for rebuilt React Router pages and `href` for external SSD links
 export interface MenuLink {
   label: string
   to?: string
