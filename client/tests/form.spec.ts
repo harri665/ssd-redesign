@@ -67,7 +67,7 @@ test('a bad email and phone number get specific messages', async ({ page }) => {
   await page.getByLabel('Regular, $85 a month').check()
   await send(page)
   await expect(page.locator('#email-error')).toHaveText('Enter an email address like name@example.com')
-  await expect(page.locator('#phone-error')).toHaveText(/10 digit phone number/)
+  await expect(page.locator('#phone-error')).toHaveText(/10-digit phone number/)
   await expect(page.locator('#form-message h2')).toHaveText('There are 2 problems with the form')
 })
 

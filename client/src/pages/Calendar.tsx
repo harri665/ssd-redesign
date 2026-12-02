@@ -85,7 +85,7 @@ export default function Calendar() {
 
       <section className="section alt" aria-labelledby="classes">
         <div className="wrap">
-          <h2 id="classes">Classes and one time events</h2>
+          <h2 id="classes">Classes and one-time events</h2>
           <p className="intro">
             Classes, workshops and events like repair clinics are posted on our Meetup group. That is also where you RSVP.
           </p>
@@ -96,11 +96,12 @@ export default function Calendar() {
       <section className="section" aria-labelledby="full-calendar">
         <div className="wrap">
           <h2 id="full-calendar">Full calendar</h2>
-          <p>The Google Calendar below shows every event, plus times when a shop is closed, like kiln firing days.</p>
+          <p>The Google Calendar below shows every event, plus times when a shop is closed, like kiln-firing days.</p>
           <p>
             <a href="#after-calendar">Skip past the calendar</a>
           </p>
           <iframe className="calendar-frame" title="Solid State Depot events Google Calendar" src={CAL_SRC} />
+          {/* tabIndex={-1} lets the skip link move focus past the iframe's internal tab stops */}
           <p id="after-calendar" tabIndex={-1}>
             If the calendar doesn&apos;t load, you can{' '}
             <a href="https://calendar.google.com/calendar/embed?src=boulderhackerspace%40gmail.com&ctz=America%2FDenver">

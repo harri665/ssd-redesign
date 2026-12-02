@@ -188,7 +188,7 @@ const TOPICS: Topic[] = [
             <li>
               Log in to the <a href={MEMBER_PORTAL}>Wild Apricot membership portal</a>.
             </li>
-            <li>Select your name in the top right corner and choose View Profile.</li>
+            <li>Select your name in the top-right corner and choose View Profile.</li>
             <li>
               In the Membership Details section at the bottom, select Stop recurring payments. Your membership ends at
               the end of the period you already paid for.

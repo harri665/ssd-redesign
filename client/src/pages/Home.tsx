@@ -21,7 +21,7 @@ interface Shop {
 }
 
 const SHOPS: Shop[] = [
-  { name: 'Wood Shop', icon: 'hammer', text: 'Table saws, hand tools and a 4 by 8 foot ShopBot CNC router.' },
+  { name: 'Wood Shop', icon: 'hammer', text: 'Table saws, hand tools and a 4-by-8-foot ShopBot CNC router.' },
   { name: 'Pottery Studio', icon: 'mug', text: 'Wheels, clay, drying racks and a kiln to fire your work.' },
   { name: 'Metal Shop', icon: 'wrench', text: 'Welding, a mill and a lathe, and a 4-axis CNC mill.' },
   { name: 'And More!', icon: 'sparkle', text: 'Electronics, sewing, 3D printing and a lot more.' },
@@ -53,7 +53,7 @@ const POSTS: Post[] = [
   {
     id: 2002, title: 'Summer Project Roundup', category: 'Project Spotlights',
     date: 'Sep, Fri, 2026', dateTime: '2026-09', author: 'Andrew Morton', authorId: 148,
-    text: 'A horse jump from the wood shop, a laser cut dice box, cat ears for a bike helmet and more.',
+    text: 'A horse jump from the wood shop, a laser-cut dice box, cat ears for a bike helmet and more.',
   },
   {
     id: 1987, title: '2025 Annual Financial Report', category: 'Uncategorized',
@@ -63,12 +63,12 @@ const POSTS: Post[] = [
   {
     id: 1969, title: 'May Project Roundup', category: 'Project Spotlights',
     date: 'Jun, Sun, 2026', dateTime: '2026-06', author: 'Andrew Morton', authorId: 148,
-    text: 'Porcelain tiles cast in a 3D printed mold and set in a laser cut frame, plus more from May.',
+    text: 'Porcelain tiles cast in a 3D-printed mold and set in a laser-cut frame, plus more from May.',
   },
   {
     id: 1914, title: 'March & April Projects', category: 'Project Spotlights',
     date: 'May, Sat, 2026', dateTime: '2026-05', author: 'Andrew Morton', authorId: 148,
-    text: 'Clay tiles in a CNC cut frame, a dry erase board, a pasta machine turned into a printing press and more.',
+    text: 'Clay tiles in a CNC-cut frame, a dry-erase board, a pasta machine turned into a printing press and more.',
   },
   {
     id: 1878, title: 'February Project Roundup', category: 'Project Spotlights',

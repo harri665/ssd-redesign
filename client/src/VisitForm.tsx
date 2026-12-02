@@ -28,7 +28,7 @@ function findErrors(form: HTMLFormElement): Errors {
   if (name.validity.valueMissing) errors.name = 'Enter your name'
   if (email.validity.valueMissing) errors.email = 'Enter your email address'
   else if (email.validity.typeMismatch) errors.email = 'Enter an email address like name@example.com'
-  if (phone.validity.patternMismatch) errors.phone = 'Enter a 10 digit phone number like 303-555-0123 or leave it blank'
+  if (phone.validity.patternMismatch) errors.phone = 'Enter a 10-digit phone number like 303-555-0123 or leave it blank'
   if (field('m-regular').validity.valueMissing) errors.membership = "Choose a membership or pick I'm not sure yet"
   return errors
 }
