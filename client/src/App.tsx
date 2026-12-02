@@ -4,6 +4,8 @@ import Layout from './Layout.tsx'
 import Home from './pages/Home.tsx'
 import Calendar from './pages/Calendar.tsx'
 import Join from './pages/Join.tsx'
+import Faq from './pages/Faq.tsx'
+import Contact from './pages/Contact.tsx'
 import NotFound from './pages/NotFound.tsx'
 
 function HashScroll() {
@@ -31,6 +33,8 @@ export default function App() {
           <Route index element={<Home />} />
           <Route path="calendar" element={<Calendar />} />
           <Route path="join" element={<Join />} />
+          <Route path="faq" element={<Faq />} />
+          <Route path="contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

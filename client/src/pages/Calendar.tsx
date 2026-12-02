@@ -34,7 +34,10 @@ const CAL_SRC =
   '&color=%237cb342&color=%239e69af&color=%239e69af'
 
 export default function Calendar() {
-  const h1Ref = usePage('Calendar | Solid State Depot')
+  const h1Ref = usePage(
+    'Calendar | Solid State Depot',
+    'Regular events at Solid State Depot in Boulder, including the Thursday open house, plus classes on Meetup and the full Google Calendar.',
+  )
 
   return (
     <>

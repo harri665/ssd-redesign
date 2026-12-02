@@ -5,6 +5,8 @@ export const PAGES = [
   { path: '/', name: 'Home', title: /Solid State Depot/ },
   { path: '/calendar', name: 'Calendar', title: /^Calendar \| Solid State Depot$/ },
   { path: '/join', name: 'Join', title: /^Join SSD \| Solid State Depot$/ },
+  { path: '/faq', name: 'FAQ', title: /^Frequently Asked Questions \| Solid State Depot$/ },
+  { path: '/contact', name: 'Contact', title: /^Contact \| Solid State Depot$/ },
   { path: '/no-such-page', name: 'Not found', title: /^Page not found \| Solid State Depot$/ },
 ] as const
 

@@ -137,7 +137,10 @@ function PostCard({ post }: { post: Post }) {
 }
 
 export default function Home() {
-  const h1Ref = usePage('Solid State Depot | A Boulder, Colorado Makerspace')
+  const h1Ref = usePage(
+    'Solid State Depot | A Boulder, Colorado Makerspace',
+    'Solid State Depot is a nonprofit community makerspace in Boulder, Colorado with wood, metal, welding, electronics, textiles and 3D printing shops. Tour it at the Thursday open house.',
+  )
   const [slide, setSlide] = useState(0)
 
   return (

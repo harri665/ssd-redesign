@@ -3,7 +3,7 @@ import { usePage } from '../usePage.ts'
 import { HOME, SSD } from '../links.ts'
 
 export default function NotFound() {
-  const h1Ref = usePage('Page not found | Solid State Depot')
+  const h1Ref = usePage('Page not found | Solid State Depot', 'This page is not part of the Solid State Depot redesign.')
 
   return (
     <div className="page-head">

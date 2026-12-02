@@ -15,6 +15,8 @@ not in this repo.
 | `/` | Home, with the same layout as the real SSD home page plus the accessibility fixes |
 | `/calendar` | Calendar, with the regular events written out and a way to skip past the Google Calendar |
 | `/join` | Join SSD, with dues, the steps to join and an accessible "Plan your first visit" form |
+| `/faq` | Frequently Asked Questions, grouped by topic with an "On this page" menu |
+| `/contact` | Contact, with the email, address, open house time, Slack and social links |
 
 ## Stack
 

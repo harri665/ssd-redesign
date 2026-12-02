@@ -4,7 +4,10 @@ import VisitForm from '../VisitForm.tsx'
 import { APPLY, EMAIL, HOME, JOIN } from '../links.ts'
 
 export default function Join() {
-  const h1Ref = usePage('Join SSD | Solid State Depot')
+  const h1Ref = usePage(
+    'Join SSD | Solid State Depot',
+    'Monthly dues and the three steps to join Solid State Depot, plus a form to plan your first visit to the Thursday open house.',
+  )
 
   return (
     <>

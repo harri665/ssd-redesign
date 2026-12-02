@@ -12,6 +12,12 @@ for (const { path, name, title } of PAGES) {
       await expect(page.locator('html')).toHaveAttribute('lang', 'en')
     })
 
+    test('has its own meta description', async ({ page }) => {
+      const description = await page.locator('meta[name="description"]').getAttribute('content')
+      expect(description?.length ?? 0).toBeGreaterThan(40)
+      expect(description).not.toMatch(/student accessibility and usability redesign/)
+    })
+
     test('has exactly one h1', async ({ page }) => {
       await expect(page.locator('h1')).toHaveCount(1)
     })
@@ -118,6 +124,28 @@ test('the dues table has a caption and header cells', async ({ page }) => {
   await expect(table).toBeVisible()
   await expect(table.getByRole('columnheader')).toHaveCount(2)
   await expect(table.getByRole('rowheader')).toHaveCount(3)
+})
+
+test('the FAQ has an on this page menu that moves focus to each topic', async ({ page }) => {
+  await open(page, '/faq')
+  const toc = page.getByRole('navigation', { name: 'On this page' })
+  const links = toc.getByRole('link')
+  await expect(links).toHaveCount(4)
+  await links.nth(2).click()
+  await expect(page.getByRole('heading', { level: 2, name: 'Shops and tools' })).toBeFocused()
+  await expect(page.getByRole('heading', { level: 3, name: 'Is the building wheelchair accessible?' })).toBeVisible()
+})
+
+test('the contact page has a real email link and the address', async ({ page }) => {
+  await open(page, '/contact')
+  await expect(page.getByRole('link', { name: 'boulderhackerspace@gmail.com' }).last()).toHaveAttribute('href', 'mailto:boulderhackerspace@gmail.com')
+  await expect(page.locator('main address')).toContainText('5765 Arapahoe Ave Unit B')
+})
+
+test('Email Us and Frequently Asked Questions in the menu go to the rebuilt pages', async ({ page }) => {
+  await open(page, '/')
+  await expect(page.locator('#sub-contact a', { hasText: 'Email Us' })).toHaveAttribute('href', '/contact')
+  await expect(page.locator('#sub-about a', { hasText: 'Frequently Asked Questions' })).toHaveAttribute('href', '/faq')
 })
 
 test('news posts use time elements with a machine readable date', async ({ page }) => {
