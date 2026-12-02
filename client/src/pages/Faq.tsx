@@ -4,7 +4,6 @@ import { usePage } from '../usePage.ts'
 import {
   CALENDAR,
   CONTACT,
-  EMAIL,
   FACILITIES,
   FAQ,
   HOME,
@@ -63,11 +62,26 @@ const TOPICS: Topic[] = [
         q: 'Is the building wheelchair accessible?',
         a: (
           <>
+            <p>Yes. Here is what to expect when you visit:</p>
+            <ul>
+              <li>
+                <strong>Entrance:</strong> the main entrance has a ramp.
+              </li>
+              <li>
+                <strong>Parking:</strong> accessible parking is near the roll-up door on the east side of the building.
+              </li>
+              <li>
+                <strong>Inside:</strong> the main shop aisles are wide enough for a wheelchair. Some of the older
+                workbenches are fixed at standing height.
+              </li>
+              <li>
+                <strong>Restrooms:</strong> the ground floor restrooms are ADA compliant with a wide stall.
+              </li>
+            </ul>
             <p>
-              We are still writing up the details about the entrance, parking, restrooms and getting around the shops.
-              Until this answer is filled in, <a href={`mailto:${EMAIL}`}>email us</a> or mention it in the{' '}
-              <Link to={JOIN + '#plan'}>Plan your first visit form</Link> and we will tell you what to expect before you
-              come.
+              If you have other questions, please <Link to={CONTACT}>contact us</Link> before your visit so we can talk
+              through access and any accommodations you need. You can also mention it in the{' '}
+              <Link to={JOIN + '#plan'}>Plan your first visit form</Link>.
             </p>
           </>
         ),
