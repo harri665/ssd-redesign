@@ -43,6 +43,18 @@ test('sending an empty form lists every problem and moves focus to the list', as
   await expect(summary.getByRole('link')).toHaveText(['Enter your name', 'Enter your email address', "Choose a membership or pick I'm not sure yet"])
 })
 
+test('no field is read as invalid before the form is sent', async ({ page }) => {
+  // NVDA read the membership radios as "invalid entry" on page load, so check what Chrome
+  // actually exposes to screen readers, not just the attribute.
+  const cdp = await page.context().newCDPSession(page)
+  const { nodes } = await cdp.send('Accessibility.getFullAXTree')
+  const invalid = nodes
+    .filter((n) => ['textbox', 'radio', 'checkbox'].includes(String(n.role?.value)))
+    .filter((n) => n.properties?.some((p) => p.name === 'invalid' && p.value.value !== 'false'))
+    .map((n) => n.name?.value)
+  expect(invalid).toEqual([])
+})
+
 test('fields with problems are marked invalid and the error is read with the field', async ({ page }) => {
   await send(page)
   await expect(page.locator('#name')).toHaveAttribute('aria-invalid', 'true')

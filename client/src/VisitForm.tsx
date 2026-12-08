@@ -62,7 +62,9 @@ export default function VisitForm() {
   }
 
   const problems = Object.entries(errors) as [FieldKey, string][]
-  const invalid = (key: FieldKey) => (errors[key] ? 'true' : undefined)
+  // Say "false" out loud instead of leaving it off: Chrome marks an empty required
+  // radio group as invalid before anyone touches it, and NVDA read "invalid entry".
+  const invalid = (key: FieldKey) => (errors[key] ? 'true' : 'false')
 
   return (
     <>
